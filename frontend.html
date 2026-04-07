@@ -1,0 +1,1983 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>TikCrap | TikTok Downloader</title>
+<link href="/assets/tikcrap-logo.svg" rel="icon" type="image/svg+xml"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "surface-container-highest": "#262626",
+                        "on-secondary": "#005459",
+                        "inverse-surface": "#fcf9f8",
+                        "surface-container-lowest": "#000000",
+                        "on-error": "#490006",
+                        "tertiary-container": "#38b4ff",
+                        "primary-dim": "#00e6e1",
+                        "primary-container": "#35fbf5",
+                        "on-secondary-fixed-variant": "#005e63",
+                        "primary": "#affffb",
+                        "on-error-container": "#ffa8a3",
+                        "on-primary-container": "#005c59",
+                        "secondary": "#17eefa",
+                        "on-tertiary-container": "#002f49",
+                        "on-tertiary": "#003a59",
+                        "tertiary-fixed-dim": "#29acf6",
+                        "on-secondary-fixed": "#003f43",
+                        "error": "#ff716c",
+                        "surface-container-low": "#131313",
+                        "on-secondary-container": "#e2fdff",
+                        "primary-fixed": "#28f5ef",
+                        "surface-container-high": "#20201f",
+                        "secondary-container": "#00696f",
+                        "on-primary": "#006562",
+                        "tertiary-fixed": "#4fb9ff",
+                        "secondary-fixed-dim": "#00deeb",
+                        "surface-variant": "#262626",
+                        "on-primary-fixed": "#004442",
+                        "on-surface": "#ffffff",
+                        "on-tertiary-fixed-variant": "#003d5d",
+                        "tertiary-dim": "#1da7f0",
+                        "outline": "#767575",
+                        "error-dim": "#d7383b",
+                        "on-surface-variant": "#adaaaa",
+                        "surface-bright": "#2c2c2c",
+                        "on-primary-fixed-variant": "#006360",
+                        "on-tertiary-fixed": "#001a2b",
+                        "surface-tint": "#affffb",
+                        "inverse-primary": "#006b68",
+                        "secondary-dim": "#00deeb",
+                        "primary-fixed-dim": "#00e6e1",
+                        "inverse-on-surface": "#565555",
+                        "secondary-fixed": "#17eefa",
+                        "surface-container": "#1a1a1a",
+                        "surface-dim": "#0e0e0e",
+                        "tertiary": "#6ac1ff",
+                        "error-container": "#9f0519",
+                        "surface": "#0e0e0e",
+                        "background": "#0e0e0e",
+                        "on-background": "#ffffff",
+                        "outline-variant": "#484847"
+                    },
+                    fontFamily: {
+                        "headline": ["Inter"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            },
+        }
+</script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .scrollbar-hide::-webkit-scrollbar { width: 5px; }
+        .scrollbar-hide::-webkit-scrollbar-thumb { background: #262626; border-radius: 10px; }
+        .toggle-track { transition: background-color 0.3s; }
+        .toggle-knob { transition: transform 0.3s; }
+</style>
+</head>
+<body class="bg-background text-on-surface selection:bg-primary selection:text-on-primary">
+<!-- SideNavBar Shell -->
+<aside class="fixed left-0 top-0 h-full flex flex-col py-6 bg-[#0e0e0e] w-64 border-r border-transparent font-sans tracking-tight text-sm shadow-[0_0_40px_rgba(175,255,251,0.08)] z-[60]">
+    <div class="px-6 mb-10">
+        <div class="flex items-center gap-3">
+            <img src="/assets/tikcrap-logo.svg" alt="TikCrap logo" class="w-10 h-10 rounded-2xl shadow-[0_0_24px_rgba(23,238,250,0.18)]"/>
+            <div>
+                <div class="text-2xl font-black tracking-tighter text-[#affffb]">TikCrap</div>
+                <div class="text-[0.65rem] text-on-surface-variant uppercase tracking-[0.2em] mt-1">Booster v2.0</div>
+            </div>
+        </div>
+    </div>
+    <nav class="flex-1 px-3 space-y-2">
+        <a class="flex items-center gap-3 px-4 py-3 text-[#affffb] bg-[#1a1a1a] rounded-r-full font-bold border-l-4 border-[#affffb] active:scale-95 transition-transform cursor-pointer">
+            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">home</span>
+            <span>Home</span>
+        </a>
+        <a class="flex items-center gap-3 px-4 py-3 text-[#adaaaa] hover:text-[#affffb] transition-colors hover:bg-[#20201f] transition-all duration-300 rounded-r-full cursor-pointer">
+            <span class="material-symbols-outlined">history</span>
+            <span>History</span>
+        </a>
+        <a class="flex items-center gap-3 px-4 py-3 text-[#adaaaa] hover:text-[#affffb] transition-colors hover:bg-[#20201f] transition-all duration-300 rounded-r-full cursor-pointer">
+            <span class="material-symbols-outlined">download_for_offline</span>
+            <span>Downloads</span>
+            <span id="dlCountBadge" class="ml-auto text-[9px] bg-primary/20 text-primary px-2 py-0.5 rounded-full font-bold hidden">0</span>
+        </a>
+        <a class="flex items-center gap-3 px-4 py-3 text-[#adaaaa] hover:text-[#affffb] transition-colors hover:bg-[#20201f] transition-all duration-300 rounded-r-full cursor-pointer">
+            <span class="material-symbols-outlined">settings</span>
+            <span>Settings</span>
+        </a>
+    </nav>
+    <div class="px-6 mt-auto">
+        <button onclick="goNewDownload()" class="w-full py-3 rounded-lg bg-primary text-on-primary font-bold flex items-center justify-center gap-2 hover:opacity-90 transition-opacity active:scale-95">
+            <span class="material-symbols-outlined">add</span>
+            New Download
+        </button>
+        <div class="mt-6 flex items-center gap-3">
+            <div class="w-8 h-8 rounded-full bg-gradient-to-br from-primary to-secondary flex items-center justify-center text-on-primary font-black text-sm">A</div>
+            <div class="flex flex-col">
+                <span class="text-xs font-bold">Admin Shell</span>
+                <span class="text-[10px] text-on-surface-variant">Pro Plan</span>
+            </div>
+        </div>
+    </div>
+</aside>
+
+<!-- TopNavBar Shell -->
+<header class="fixed top-0 right-0 z-50 flex justify-between items-center h-16 px-8 ml-64 w-[calc(100%-16rem)] bg-[#131313]/90 backdrop-blur-xl font-sans font-medium">
+    <div class="flex items-center gap-2">
+        <span class="text-xs tracking-widest text-on-surface-variant">SYSTEM STATUS:</span>
+        <span id="systemStatus" class="text-xs text-primary font-bold flex items-center gap-1">
+            <span id="statusDot" class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
+            <span id="statusText">OPERATIONAL</span>
+        </span>
+    </div>
+    <div class="flex items-center gap-6">
+        <!-- Notification Bell -->
+        <div class="relative">
+            <button onclick="toggleNotifications()" class="text-on-surface-variant hover:text-primary transition-colors cursor-pointer active:opacity-80 relative">
+                <span class="material-symbols-outlined">notifications</span>
+                <span id="notifBadge" class="absolute -top-1 -right-1 w-4 h-4 bg-error text-white text-[8px] font-bold rounded-full flex items-center justify-center hidden">0</span>
+            </button>
+            <!-- Notification Dropdown -->
+            <div id="notifDropdown" class="hidden absolute right-0 top-10 w-80 bg-surface-container-high border border-outline-variant/20 rounded-xl shadow-2xl overflow-hidden z-[100]">
+                <div class="px-4 py-3 border-b border-outline-variant/10 flex justify-between items-center">
+                    <span class="text-xs font-bold uppercase tracking-widest">Notifications</span>
+                    <button onclick="clearNotifications()" class="text-[10px] text-primary hover:underline">Clear All</button>
+                </div>
+                <div id="notifList" class="max-h-64 overflow-y-auto scrollbar-hide">
+                    <div class="p-4 text-center text-on-surface-variant text-xs">No notifications yet</div>
+                </div>
+            </div>
+        </div>
+        <!-- Account Button -->
+        <div class="relative">
+            <button onclick="toggleAccountMenu()" class="text-on-surface-variant hover:text-primary transition-colors cursor-pointer active:opacity-80">
+                <span class="material-symbols-outlined">account_circle</span>
+            </button>
+            <div id="accountDropdown" class="hidden absolute right-0 top-10 w-52 bg-surface-container-high border border-outline-variant/20 rounded-xl shadow-2xl overflow-hidden z-[100]">
+                <div class="p-4 border-b border-outline-variant/10">
+                    <div class="font-bold text-sm">Admin Shell</div>
+                    <div class="text-[10px] text-on-surface-variant">Pro Plan • v2.0</div>
+                </div>
+                <div class="p-2 space-y-1">
+                    <button onclick="openFolder()" class="w-full text-left px-3 py-2 text-xs rounded-lg hover:bg-surface-variant transition-colors flex items-center gap-2">
+                        <span class="material-symbols-outlined text-sm">folder_open</span> Open Downloads
+                    </button>
+                    <button onclick="switchTab(document.querySelectorAll('nav a')[3], 'Settings')" class="w-full text-left px-3 py-2 text-xs rounded-lg hover:bg-surface-variant transition-colors flex items-center gap-2">
+                        <span class="material-symbols-outlined text-sm">settings</span> Settings
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+
+<!-- Main Content Workspace -->
+<main class="ml-64 pt-20 p-8 w-[calc(100%-16rem)] min-h-screen grid grid-cols-12 gap-8 pb-32">
+    <!-- HOME VIEW -->
+    <div id="homeView" class="col-span-12 grid grid-cols-12 gap-8">
+        <section class="col-span-12 xl:col-span-7 space-y-6 flex flex-col h-full">
+            <div class="bg-surface-container-high p-8 rounded-xl relative overflow-hidden group flex-shrink-0">
+                <div class="absolute -top-24 -left-24 w-48 h-48 bg-primary/10 blur-[80px] pointer-events-none"></div>
+                <div class="flex items-center gap-4 mb-3">
+                    <img src="/assets/tikcrap-logo.svg" alt="TikCrap logo" class="w-14 h-14 rounded-[1.25rem] shadow-[0_0_32px_rgba(23,238,250,0.18)]"/>
+                    <div>
+                        <h1 class="text-4xl font-black tracking-tighter text-on-surface uppercase">TikCrap</h1>
+                        <div class="text-[11px] uppercase tracking-[0.28em] text-primary mt-1">TikTok Booster Engine</div>
+                    </div>
+                </div>
+                <p class="text-on-surface-variant text-sm mb-8 max-w-md">Downloader TikTok dengan filter, history, dan mode otomatis untuk workflow pencarian video yang lebih agresif.</p>
+                <div class="space-y-4">
+                    <div class="p-1 bg-surface-container-lowest rounded-xl flex items-center gap-2">
+                        <input id="keywordInput" class="flex-1 bg-transparent border-none focus:ring-0 text-primary text-sm px-4 outline-none placeholder-primary/30" type="text" placeholder="https://www.tiktok.com/@chef_jason atau masukkan keyword pencarian..." onkeydown="if(event.key==='Enter')startDownload()"/>
+                        <input id="countInput" class="w-16 bg-transparent border-l border-surface-variant focus:ring-0 text-primary text-sm px-2 outline-none text-center" type="number" value="5" min="1" title="Jumlah Video"/>
+                        <button id="dlBtn" onclick="startDownload()" class="bg-primary text-on-primary px-6 py-3 rounded-lg font-bold text-sm tracking-tight flex items-center gap-2 active:scale-95 transition-all outline-none hover:shadow-[0_0_20px_rgba(175,255,251,0.3)]">
+                            Mulai Pencarian &amp; Download
+                            <span class="material-symbols-outlined text-sm">bolt</span>
+                        </button>
+                        <button id="cancelBtn" onclick="cancelBatch()" class="hidden bg-error/10 text-error px-5 py-3 rounded-lg font-bold text-sm tracking-tight border border-error/20 hover:bg-error hover:text-white transition-all">
+                            Stop Batch
+                        </button>
+                    </div>
+                    <div class="bg-surface-container-lowest rounded-xl border border-outline-variant/10 p-4 space-y-3">
+                        <div class="flex items-start justify-between gap-4 flex-wrap">
+                            <div>
+                                <div class="text-xs font-black uppercase tracking-[0.18em] text-on-surface">Image Assist</div>
+                                <p id="imageAssistHint" class="text-[11px] text-on-surface-variant mt-1">Opsional: upload gambar referensi agar Gemini bikin query TikTok yang lebih akurat.</p>
+                            </div>
+                            <label class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-primary/10 text-primary text-xs font-bold border border-primary/20 hover:bg-primary hover:text-on-primary transition-colors cursor-pointer">
+                                <input id="imageInput" type="file" accept="image/*" class="hidden" onchange="handleImageSelected(event)"/>
+                                <span class="material-symbols-outlined text-sm">image_search</span>
+                                PILIH GAMBAR
+                            </label>
+                        </div>
+                        <div id="imagePreviewWrap" class="hidden items-center gap-4 p-3 rounded-xl bg-surface-container border border-outline-variant/10">
+                            <img id="imagePreview" src="" alt="Reference preview" class="w-16 h-16 rounded-xl object-cover bg-surface-container-highest"/>
+                            <div class="min-w-0 flex-1">
+                                <div id="imageName" class="text-sm font-bold truncate">reference.jpg</div>
+                                <div id="imageMeta" class="text-[11px] text-on-surface-variant mt-1">0 KB</div>
+                            </div>
+                            <button onclick="clearSelectedImage()" class="px-3 py-2 rounded-lg bg-error/10 text-error text-[11px] font-bold hover:bg-error/20 transition-colors">
+                                HAPUS
+                            </button>
+                        </div>
+                    </div>
+                    <div class="flex gap-3 flex-wrap">
+                        <span class="px-4 py-1.5 rounded-full bg-surface-container text-[10px] font-bold text-on-surface-variant border border-outline-variant/10">MP4 / H.264</span>
+                        <span class="px-4 py-1.5 rounded-full bg-surface-container text-[10px] font-bold text-on-surface-variant border border-outline-variant/10">NO WATERMARK</span>
+                        <span class="px-4 py-1.5 rounded-full bg-surface-container text-[10px] font-bold text-on-surface-variant border border-outline-variant/10">AUTO-ARCHIVE</span>
+                        <span id="headlessBadge" class="px-4 py-1.5 rounded-full bg-primary/10 text-[10px] font-bold text-primary border border-primary/20">HEADLESS MODE</span>
+                    </div>
+                    <label class="inline-flex items-center gap-3 px-4 py-3 rounded-xl bg-surface-container text-on-surface text-sm border border-outline-variant/10 cursor-pointer select-none">
+                        <input id="sessionFolderCheckbox" type="checkbox" class="w-4 h-4 accent-[#affffb]" onchange="toggleSessionFolderSetting()"/>
+                        <span class="font-bold">Buat folder baru untuk setiap sesi download</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Stats Row -->
+            <div class="grid grid-cols-3 gap-4 flex-shrink-0">
+                <div class="bg-surface-container-high rounded-xl p-4 text-center">
+                    <div id="statTotal" class="text-2xl font-black text-primary">0</div>
+                    <div class="text-[10px] text-on-surface-variant uppercase tracking-widest mt-1">Total Archived</div>
+                </div>
+                <div class="bg-surface-container-high rounded-xl p-4 text-center">
+                    <div id="statSize" class="text-2xl font-black text-secondary">0 MB</div>
+                    <div class="text-[10px] text-on-surface-variant uppercase tracking-widest mt-1">Folder Size</div>
+                </div>
+                <div class="bg-surface-container-high rounded-xl p-4 text-center">
+                    <div id="statSession" class="text-2xl font-black text-tertiary">0</div>
+                    <div class="text-[10px] text-on-surface-variant uppercase tracking-widest mt-1">This Session</div>
+                </div>
+            </div>
+
+            <div class="bg-surface-container-high rounded-xl p-5 border border-outline-variant/10 flex-shrink-0">
+                <div class="flex items-center justify-between gap-4 flex-wrap mb-4">
+                    <div>
+                        <h3 class="text-sm font-black uppercase tracking-[0.18em] text-on-surface">Batch Telemetry</h3>
+                        <p class="text-[11px] text-on-surface-variant mt-1">Realtime preflight dan fallback telemetry untuk sesi aktif.</p>
+                    </div>
+                    <div id="batchTargetLabel" class="text-[10px] font-bold uppercase tracking-[0.18em] text-primary">Target 0</div>
+                </div>
+                <div class="grid grid-cols-2 xl:grid-cols-4 gap-3">
+                    <div class="bg-surface-container rounded-xl p-3">
+                        <div id="batchCandidateCount" class="text-xl font-black text-primary">0</div>
+                        <div class="text-[10px] uppercase tracking-widest text-on-surface-variant mt-1">Candidates</div>
+                    </div>
+                    <div class="bg-surface-container rounded-xl p-3">
+                        <div id="batchCleanReady" class="text-xl font-black text-secondary">0</div>
+                        <div class="text-[10px] uppercase tracking-widest text-on-surface-variant mt-1">Clean Ready</div>
+                    </div>
+                    <div class="bg-surface-container rounded-xl p-3">
+                        <div id="batchFallbackQueue" class="text-xl font-black text-tertiary">0</div>
+                        <div class="text-[10px] uppercase tracking-widest text-on-surface-variant mt-1">Fallback Queue</div>
+                    </div>
+                    <div class="bg-surface-container rounded-xl p-3">
+                        <div id="batchTopScore" class="text-xl font-black text-on-surface">-</div>
+                        <div class="text-[10px] uppercase tracking-widest text-on-surface-variant mt-1">Top Score</div>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 xl:grid-cols-4 gap-3 mt-3">
+                    <div class="bg-surface-container rounded-xl p-3">
+                        <div id="batchMetadataOk" class="text-lg font-black text-on-surface">0</div>
+                        <div class="text-[10px] uppercase tracking-widest text-on-surface-variant mt-1">Metadata OK</div>
+                    </div>
+                    <div class="bg-surface-container rounded-xl p-3">
+                        <div id="batchRejected" class="text-lg font-black text-error">0</div>
+                        <div class="text-[10px] uppercase tracking-widest text-on-surface-variant mt-1">Rejected</div>
+                    </div>
+                    <div class="bg-surface-container rounded-xl p-3">
+                        <div id="batchCleanScanned" class="text-lg font-black text-secondary">0</div>
+                        <div class="text-[10px] uppercase tracking-widest text-on-surface-variant mt-1">Clean Scanned</div>
+                    </div>
+                    <div class="bg-surface-container rounded-xl p-3">
+                        <div id="batchFallbackAttempts" class="text-lg font-black text-tertiary">0</div>
+                        <div class="text-[10px] uppercase tracking-widest text-on-surface-variant mt-1">Fallback Attempts</div>
+                    </div>
+                </div>
+                <div class="mt-4 p-4 rounded-xl bg-surface-container-low border border-outline-variant/10">
+                    <div class="flex items-center justify-between gap-3 flex-wrap">
+                        <div class="text-[10px] uppercase tracking-[0.18em] text-on-surface-variant">Top Rejection Reasons</div>
+                        <div id="batchArchiveProgress" class="text-[10px] font-bold uppercase tracking-[0.18em] text-primary">Archived 0 / 0</div>
+                    </div>
+                    <div id="batchReasonList" class="mt-3 space-y-2">
+                        <div class="text-[11px] text-on-surface-variant">No rejection data yet.</div>
+                    </div>
+                </div>
+                <div class="mt-3 p-4 rounded-xl bg-surface-container-low border border-outline-variant/10">
+                    <div class="flex items-center justify-between gap-3 flex-wrap">
+                        <div class="text-[10px] uppercase tracking-[0.18em] text-on-surface-variant">Reject Audit</div>
+                        <div id="batchRerankStatus" class="text-[10px] font-bold uppercase tracking-[0.18em] text-secondary">Visual rerank idle</div>
+                    </div>
+                    <div id="batchRejectAudit" class="mt-3 space-y-2">
+                        <div class="text-[11px] text-on-surface-variant">No reject audit yet.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Download Console -->
+            <div class="bg-surface-container-low rounded-xl overflow-hidden flex flex-col border border-outline-variant/5 min-h-0 relative mb-8">
+                <div class="bg-surface-container px-6 py-3 flex items-center justify-between flex-shrink-0">
+                    <div class="flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-error"></span>
+                        <span class="w-2 h-2 rounded-full bg-tertiary"></span>
+                        <span class="w-2 h-2 rounded-full bg-primary"></span>
+                        <span class="text-[10px] font-mono text-on-surface-variant ml-4 uppercase tracking-widest">System_Console_v2.0</span>
+                    </div>
+                    <span id="sessionLabel" class="text-[10px] font-mono text-primary animate-pulse">SESSION_READY</span>
+                </div>
+                <div id="consoleLog" class="p-6 font-mono text-[11px] space-y-2 overflow-y-auto scrollbar-hide h-[250px] pb-10">
+                    <div class="text-on-surface-variant flex gap-4">
+                        <span class="opacity-30">00:00:00</span>
+                        <span>System idle. Awaiting orders...</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+            <!-- Right: Video Archive -->
+        <section class="col-span-12 xl:col-span-5 h-full flex flex-col pb-8">
+            <div class="flex items-center justify-between mb-6 flex-shrink-0">
+                <h2 class="text-xl font-bold tracking-tight text-on-surface">Recent Archive</h2>
+                <button class="text-[10px] font-bold text-primary uppercase tracking-widest hover:underline" onclick="loadHistory()">Refresh Archive</button>
+            </div>
+            <div id="videoContainer" class="flex-1 overflow-y-visible space-y-4 pr-2">
+            </div>
+        </section>
+    </div>
+
+    <!-- HISTORY VIEW -->
+    <div id="historyView" class="col-span-12 hidden">
+        <div class="flex items-center justify-between mb-8 gap-4 flex-wrap">
+            <div>
+                <h2 class="text-3xl font-black tracking-tighter text-on-surface uppercase">TikCrap History</h2>
+                <p class="text-sm text-on-surface-variant mt-2">Riwayat video yang sudah pernah diarsipkan pada sesi sebelumnya maupun sesi aktif.</p>
+            </div>
+            <div class="flex items-center gap-3">
+                <button onclick="loadHistory()" class="bg-surface-container px-6 py-2 rounded-lg font-bold text-primary border border-outline-variant/20 hover:bg-primary/10 transition-colors text-sm">
+                    Refresh
+                </button>
+                <button onclick="clearHistory()" class="bg-error/20 text-error px-6 py-2 rounded-lg font-bold hover:bg-error/30 transition-colors text-sm">
+                    Clear History
+                </button>
+            </div>
+        </div>
+        <div id="historyGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+            <div class="text-on-surface-variant text-sm text-center py-8 col-span-full">Loading history...</div>
+        </div>
+    </div>
+
+    <!-- DOWNLOADS VIEW -->
+    <div id="downloadsView" class="col-span-12 hidden">
+        <div class="flex items-center justify-between mb-8">
+            <h2 class="text-3xl font-black tracking-tighter text-on-surface uppercase">Downloads Manager</h2>
+            <button onclick="openFolder()" class="bg-surface-container px-6 py-2 rounded-lg font-bold text-primary border border-outline-variant/20 hover:bg-primary/10 transition-colors text-sm flex items-center gap-2">
+                <span class="material-symbols-outlined text-sm">folder_open</span>
+                Open in Explorer
+            </button>
+        </div>
+        <div id="downloadsGrid" class="grid grid-cols-1 gap-3">
+            <div class="text-on-surface-variant text-sm text-center py-8">Loading files...</div>
+        </div>
+    </div>
+
+    <!-- SETTINGS VIEW -->
+    <div id="settingsView" class="col-span-12 hidden">
+        <h2 class="text-3xl font-black tracking-tighter mb-8 text-on-surface uppercase">Settings & Preferences</h2>
+        
+        <div class="bg-surface-container-high p-8 rounded-xl space-y-8">
+            <!-- Setting: Download Directory -->
+            <div class="border-b border-outline-variant/10 pb-6">
+                <div class="flex items-start justify-between gap-6 flex-wrap">
+                    <div class="max-w-2xl">
+                    <h3 class="font-bold text-lg">Download Directory</h3>
+                        <p class="text-sm text-on-surface-variant mt-1">Tentukan sendiri folder tempat semua video TikCrap akan disimpan.</p>
+                        <div id="downloadDirHint" class="text-[11px] text-on-surface-variant mt-3">Current directory:</div>
+                        <input id="downloadDirInput" class="mt-3 w-full bg-surface-container text-primary border border-outline-variant/20 rounded-lg px-4 py-3 text-sm outline-none" type="text" placeholder="C:\Videos\TikCrap"/>
+                    </div>
+                    <div class="flex flex-col gap-3 min-w-[220px]">
+                        <button class="bg-surface-container px-6 py-2 rounded-lg font-bold text-primary border border-outline-variant/20 hover:bg-primary/10 transition-colors text-sm" onclick="browseDownloadDirectory()">
+                            BROWSE FOLDER
+                        </button>
+                        <button class="bg-primary/10 px-6 py-2 rounded-lg font-bold text-primary border border-primary/20 hover:bg-primary hover:text-on-primary transition-colors text-sm" onclick="saveDownloadDirectory()">
+                            SAVE DIRECTORY
+                        </button>
+                        <button class="bg-surface-container px-6 py-2 rounded-lg font-bold text-on-surface border border-outline-variant/20 hover:bg-surface-variant transition-colors text-sm" onclick="resetDownloadDirectory()">
+                            RESET DEFAULT
+                        </button>
+                        <button class="bg-surface-container px-6 py-2 rounded-lg font-bold text-on-surface border border-outline-variant/20 hover:bg-surface-variant transition-colors text-sm" onclick="openFolder()">
+                            OPEN CURRENT
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Setting: Headless Mode -->
+            <div class="flex items-center justify-between border-b border-outline-variant/10 pb-6">
+                <div>
+                    <h3 class="font-bold text-lg">Headless Mode</h3>
+                    <p class="text-sm text-on-surface-variant mt-1">Run browser extraction in background (invisible). Disable to debug.</p>
+                </div>
+                <button id="headlessToggle" onclick="toggleHeadless()" class="w-14 h-7 rounded-full toggle-track bg-primary relative cursor-pointer active:scale-95 transition-transform">
+                    <div id="headlessKnob" class="w-5 h-5 bg-on-primary rounded-full absolute top-1 toggle-knob" style="transform: translateX(30px);"></div>
+                </button>
+            </div>
+            
+            <!-- Setting: Video Quality -->
+            <div class="flex items-center justify-between border-b border-outline-variant/10 pb-6">
+                <div>
+                    <h3 class="font-bold text-lg">Video Quality</h3>
+                    <p class="text-sm text-on-surface-variant mt-1">H.264 is universal. BVC2 is higher quality but may not play on all players.</p>
+                </div>
+                <select id="qualitySelect" onchange="toggleQuality()" class="bg-surface-container text-primary border border-outline-variant/20 rounded-lg px-4 py-2 text-sm font-bold outline-none cursor-pointer">
+                    <option value="h264">H.264 (Universal)</option>
+                    <option value="hd" selected>HD/BVC2 (Highest)</option>
+                </select>
+            </div>
+
+            <!-- Setting: Smart Recovery -->
+            <div class="flex items-center justify-between border-b border-outline-variant/10 pb-6">
+                <div class="max-w-2xl">
+                    <h3 class="font-bold text-lg">Smart Recovery</h3>
+                    <p class="text-sm text-on-surface-variant mt-1">Kalau clean stream tidak cukup, batch akan lanjut ke fallback pass dan boleh mengarsipkan video provider-watermarked dengan badge yang jelas.</p>
+                    <div id="workflowHint" class="text-[11px] text-on-surface-variant mt-2">Fallback workflow: locked off by Strict Clean Mode</div>
+                </div>
+                <button id="fallbackToggle" onclick="toggleFallbackWorkflow()" class="w-14 h-7 rounded-full toggle-track bg-surface-container-highest/70 relative cursor-not-allowed opacity-60 transition-transform">
+                    <div id="fallbackKnob" class="w-5 h-5 bg-on-primary rounded-full absolute top-1 toggle-knob" style="transform: translateX(4px);"></div>
+                </button>
+            </div>
+
+            <div class="flex items-center justify-between border-b border-outline-variant/10 pb-6">
+                <div class="max-w-2xl">
+                    <h3 class="font-bold text-lg">Strict Clean Mode</h3>
+                    <p class="text-sm text-on-surface-variant mt-1">Hanya arsipkan hasil dengan badge <strong>WM Clean</strong>. Status <strong>WM Suspected</strong> dan <strong>WM Unknown</strong> langsung ditolak, dan Smart Recovery dikunci OFF selama mode ini aktif.</p>
+                    <div id="strictCleanHint" class="text-[11px] text-on-surface-variant mt-2">Strict clean mode: enabled</div>
+                </div>
+                <button id="strictCleanToggle" onclick="toggleStrictCleanMode()" class="w-14 h-7 rounded-full toggle-track bg-primary relative cursor-pointer active:scale-95 transition-transform">
+                    <div id="strictCleanKnob" class="w-5 h-5 bg-on-primary rounded-full absolute top-1 toggle-knob" style="transform: translateX(30px);"></div>
+                </button>
+            </div>
+
+            <div class="border-b border-outline-variant/10 pb-6">
+                <div class="flex items-start justify-between gap-6 flex-wrap">
+                    <div class="max-w-2xl">
+                        <h3 class="font-bold text-lg">Gemini Vision</h3>
+                        <p class="text-sm text-on-surface-variant mt-1">Dipakai untuk mengubah gambar referensi menjadi query TikTok. Bisa menyimpan banyak API key dari project berbeda untuk rotasi otomatis saat quota salah satu key habis.</p>
+                        <div id="geminiStatus" class="text-[11px] text-on-surface-variant mt-3">Gemini belum dikonfigurasi.</div>
+                        <textarea id="geminiApiKeys" class="mt-3 w-full min-h-32 bg-surface-container text-primary border border-outline-variant/20 rounded-lg px-4 py-3 text-sm outline-none resize-y" placeholder="store-a|AIza...\nstore-b|AIza...\nAIza..."></textarea>
+                        <div class="text-[11px] text-on-surface-variant mt-2">Satu key per baris. Format opsional: <code>label|api_key</code>. Kosongkan textarea saat save kalau hanya ingin ganti model tanpa mengubah pool key.</div>
+                        <input id="geminiModel" class="mt-3 w-full bg-surface-container text-primary border border-outline-variant/20 rounded-lg px-4 py-3 text-sm outline-none" type="text" placeholder="gemini-2.5-flash"/>
+                    </div>
+                    <div class="flex flex-col gap-3 min-w-[220px]">
+                        <button class="bg-primary/10 px-6 py-2 rounded-lg font-bold text-primary border border-primary/20 hover:bg-primary hover:text-on-primary transition-colors text-sm" onclick="saveGeminiSettings()">
+                            SAVE GEMINI
+                        </button>
+                        <button class="bg-surface-container px-6 py-2 rounded-lg font-bold text-on-surface border border-outline-variant/20 hover:bg-surface-variant transition-colors text-sm" onclick="clearGeminiApiKey()">
+                            CLEAR API KEY
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Setting: Dependencies -->
+            <div class="border-b border-outline-variant/10 pb-6">
+                <div class="flex items-start justify-between gap-6 flex-wrap">
+                    <div class="max-w-2xl">
+                        <h3 class="font-bold text-lg">App Dependencies</h3>
+                        <p class="text-sm text-on-surface-variant mt-1">Untuk user yang menjalankan TikCrap dari source Python, tombol ini akan menginstall package dari <code>requirements.txt</code>.</p>
+                        <div id="dependencyRuntime" class="text-[11px] text-on-surface-variant mt-3"></div>
+                        <div id="dependencySummary" class="text-sm font-bold text-primary mt-3">Checking dependency status...</div>
+                        <div id="dependencyDetails" class="mt-2"></div>
+                    </div>
+                    <div class="flex flex-col items-end gap-3">
+                        <button id="dependencyInstallBtn" class="bg-surface-container px-6 py-2 rounded-lg font-bold text-primary border border-outline-variant/20 hover:bg-primary/10 transition-colors text-sm" onclick="installDependencies()">
+                            INSTALL DEPENDENCIES
+                        </button>
+                        <div class="text-[10px] text-on-surface-variant text-right max-w-xs">Installer berjalan di background dan log-nya muncul di console aplikasi.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Setting: Clear Data -->
+            <div class="flex items-center justify-between pb-2">
+                <div>
+                    <h3 class="font-bold text-lg">Cache & History</h3>
+                    <p class="text-sm text-on-surface-variant mt-1">Clear local metadata and history caches.</p>
+                </div>
+                <button class="bg-error/20 text-error px-6 py-2 rounded-lg font-bold hover:bg-error/30 transition-colors" onclick="clearHistory()">
+                    CLEAR DATA
+                </button>
+            </div>
+
+            <!-- Setting: About -->
+            <div class="flex items-center justify-between border-t border-outline-variant/10 pt-6">
+                <div>
+                    <h3 class="font-bold text-lg">About</h3>
+                    <p class="text-sm text-on-surface-variant mt-1">TikCrap v2.0 — TikTok Downloader Pro</p>
+                </div>
+                <span class="text-[10px] text-on-surface-variant tracking-widest">FLASK + SSE ENGINE</span>
+            </div>
+        </div>
+    </div>
+</main>
+
+<!-- Storage Pill -->
+<div class="fixed bottom-6 right-6 z-40 bg-surface-container-highest/80 backdrop-blur-md border border-outline-variant/20 px-4 py-2 rounded-full flex items-center gap-3 shadow-2xl">
+    <span class="w-2 h-2 rounded-full bg-primary shadow-[0_0_10px_#affffb]"></span>
+    <span id="storageLabel" class="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest">Storage: Ready</span>
+</div>
+
+<!-- Toast Container -->
+<div id="toastContainer" class="fixed top-20 right-6 z-[200] space-y-2 pointer-events-none"></div>
+
+<script>
+// ══════════════════════════════════════════════
+// State
+// ══════════════════════════════════════════════
+let headlessMode = true;
+let hdQuality = true; // false = h264 (universal), true = bvc2 (hd)
+let sessionDownloads = 0;
+let notifCount = 0;
+let historyCache = [];
+let dependencyStatus = null;
+let currentDownloadDir = '';
+let allowWatermarkedFallback = false;
+let strictCleanMode = true;
+let createSessionSubfolder = false;
+let batchStats = null;
+let selectedImageFile = null;
+let selectedImagePreviewUrl = '';
+let geminiSettings = {
+    model: 'gemini-2.5-flash',
+    has_api_key: false,
+    key_source: '',
+    key_count: 0,
+    available_key_count: 0,
+    pool_enabled: false,
+    last_success_label: '',
+    disabled_key_count: 0,
+    disabled_keys: []
+};
+
+const nativeFetch = window.fetch.bind(window);
+const API_BASE_STORAGE_KEY = 'tikcrap_api_base';
+let apiBaseOrigin = '';
+
+function getApiOriginCandidates() {
+    const candidates = [];
+    const add = (value) => {
+        const v = String(value || '').trim().replace(/\/+$/, '');
+        if (!v || candidates.includes(v)) return;
+        candidates.push(v);
+    };
+
+    const fromQuery = new URLSearchParams(window.location.search).get('api');
+    if (fromQuery) add(fromQuery);
+
+    const saved = localStorage.getItem(API_BASE_STORAGE_KEY);
+    if (saved) add(saved);
+
+    if (window.location.origin && window.location.origin.startsWith('http')) {
+        add(window.location.origin);
+    }
+
+    add('http://127.0.0.1:5757');
+    add('http://localhost:5757');
+    return candidates;
+}
+
+function setApiBaseOrigin(origin) {
+    apiBaseOrigin = String(origin || '').trim().replace(/\/+$/, '');
+    if (apiBaseOrigin) {
+        localStorage.setItem(API_BASE_STORAGE_KEY, apiBaseOrigin);
+    }
+}
+
+function getApiUrl(path) {
+    const p = String(path || '');
+    if (!p.startsWith('/')) return p;
+    if (apiBaseOrigin) return `${apiBaseOrigin}${p}`;
+
+    const firstCandidate = getApiOriginCandidates()[0] || '';
+    return firstCandidate ? `${firstCandidate}${p}` : p;
+}
+
+function isApiResource(resource) {
+    if (typeof resource !== 'string') return false;
+    return resource.startsWith('/api/') || resource === '/api';
+}
+
+window.fetch = async function(resource, options) {
+    if (!isApiResource(resource)) {
+        return nativeFetch(resource, options);
+    }
+
+    const candidates = [];
+    const seen = new Set();
+    const pushCandidate = (origin) => {
+        const value = String(origin || '').trim().replace(/\/+$/, '');
+        if (!value || seen.has(value)) return;
+        seen.add(value);
+        candidates.push(value);
+    };
+
+    pushCandidate(apiBaseOrigin);
+    getApiOriginCandidates().forEach(pushCandidate);
+
+    const errors = [];
+    for (const origin of candidates) {
+        const url = `${origin}${resource}`;
+        try {
+            const response = await nativeFetch(url, options);
+            setApiBaseOrigin(origin);
+            return response;
+        } catch (err) {
+            const msg = (err && err.message) ? err.message : 'network error';
+            errors.push(`${url} (${msg})`);
+        }
+    }
+
+    throw new TypeError(`Failed to fetch API. Tried ${errors.join(' | ')}`);
+};
+
+// ══════════════════════════════════════════════
+// Init
+// ══════════════════════════════════════════════
+window.addEventListener('DOMContentLoaded', () => {
+    // Nav tab listeners
+    const tabs = ['Home', 'History', 'Downloads', 'Settings'];
+    const navs = document.querySelectorAll('nav a');
+    navs.forEach((nav, index) => {
+        nav.onclick = function(e) { e.preventDefault(); switchTab(this, tabs[index]); };
+    });
+
+    // Load init data
+    fetch('/api/init').then(r => r.json()).then(data => {
+        updateStorage(data.storage);
+        document.getElementById('statTotal').textContent = data.total_archived || 0;
+        document.getElementById('statSize').textContent = (data.dl_size_mb || 0) + ' MB';
+        setProcessingUi(!!data.is_processing);
+        renderDependencyStatus(data.dependency_status || null);
+        updateDownloadDirectoryUi(data.download_dir || '');
+        applyWorkflowSettings(data.workflow_settings || {});
+        applyGeminiSettings(data.gemini_settings || data.openrouter_settings || {});
+        renderBatchStats(data.batch_stats || null);
+
+        historyCache = Array.isArray(data.history) ? data.history : [];
+        renderRecentArchive(historyCache);
+        renderHistory(historyCache);
+        if (data.notifications) {
+            notifCount = data.notifications.length;
+            updateNotifBadge();
+        }
+    }).catch(() => {});
+
+    // SSE connection
+    connectSSE();
+
+    // Close dropdowns on outside click
+    document.addEventListener('click', (e) => {
+        if (!e.target.closest('#notifDropdown') && !e.target.closest('button[onclick*="toggleNotifications"]')) {
+            document.getElementById('notifDropdown').classList.add('hidden');
+        }
+        if (!e.target.closest('#accountDropdown') && !e.target.closest('button[onclick*="toggleAccountMenu"]')) {
+            document.getElementById('accountDropdown').classList.add('hidden');
+        }
+    });
+});
+
+// ══════════════════════════════════════════════
+// SSE (Real-time events from backend)
+// ══════════════════════════════════════════════
+function connectSSE() {
+    const es = new EventSource(getApiUrl('/api/events'));
+
+    es.addEventListener('log', e => {
+        try { const d = JSON.parse(e.data); addLog(d.msg, d.type); } catch(err) {}
+    });
+    es.addEventListener('progress', e => {
+        try { const d = JSON.parse(e.data); addProgress(d.filename); } catch(err) {}
+    });
+    es.addEventListener('remove_progress', () => {
+        document.querySelector("#consoleLog .progress-node")?.remove();
+    });
+    es.addEventListener('video_card', e => {
+        try {
+            sessionDownloads++;
+            document.getElementById('statSession').textContent = sessionDownloads;
+            // Update total stat
+            const cur = parseInt(document.getElementById('statTotal').textContent) || 0;
+            document.getElementById('statTotal').textContent = cur + 1;
+        } catch(err) {}
+    });
+    es.addEventListener('history_updated', e => {
+        try {
+            const history = JSON.parse(e.data);
+            historyCache = Array.isArray(history) ? history : [];
+            renderRecentArchive(historyCache);
+            renderHistory(historyCache);
+        } catch(err) {
+            loadHistory();
+        }
+    });
+    es.addEventListener('download_directory', e => {
+        updateDownloadDirectoryUi(e.data || '');
+        loadDownloads();
+        refreshStats();
+    });
+    es.addEventListener('dependency_status', e => {
+        try {
+            const data = JSON.parse(e.data);
+            renderDependencyStatus(data);
+        } catch(err) {
+            loadDependencies();
+        }
+    });
+    es.addEventListener('workflow_settings', e => {
+        try {
+            const data = JSON.parse(e.data);
+            applyWorkflowSettings(data || {});
+        } catch(err) {}
+    });
+    es.addEventListener('gemini_settings', e => {
+        try {
+            const data = JSON.parse(e.data);
+            applyGeminiSettings(data || {});
+        } catch(err) {}
+    });
+    es.addEventListener('openrouter_settings', e => {
+        try {
+            const data = JSON.parse(e.data);
+            applyGeminiSettings(data || {});
+        } catch(err) {}
+    });
+    es.addEventListener('batch_stats', e => {
+        try {
+            const data = JSON.parse(e.data);
+            renderBatchStats(data || null);
+        } catch(err) {}
+    });
+    es.addEventListener('reset_btn', () => { resetBtn(); });
+    es.addEventListener('storage', e => { updateStorage(e.data); });
+    es.addEventListener('clear_videos', () => {
+        historyCache = [];
+        renderRecentArchive([]);
+        renderHistory([]);
+        document.getElementById('statTotal').textContent = '0';
+    });
+    es.addEventListener('session_status', e => {
+        const status = e.data;
+        const label = document.getElementById('sessionLabel');
+        const dot = document.getElementById('statusDot');
+        const text = document.getElementById('statusText');
+        if (status === 'ACTIVE') {
+            setProcessingUi(true);
+            label.textContent = 'SESSION_ACTIVE';
+            label.className = 'text-[10px] font-mono text-secondary animate-pulse';
+            dot.className = 'w-1.5 h-1.5 rounded-full bg-secondary animate-pulse';
+            text.textContent = 'PROCESSING';
+        } else {
+            setProcessingUi(false);
+            label.textContent = 'SESSION_READY';
+            label.className = 'text-[10px] font-mono text-primary animate-pulse';
+            dot.className = 'w-1.5 h-1.5 rounded-full bg-primary animate-pulse';
+            text.textContent = 'OPERATIONAL';
+        }
+    });
+    es.addEventListener('notification', e => {
+        try {
+            const d = JSON.parse(e.data);
+            notifCount = d.count;
+            updateNotifBadge();
+            showToast(d.latest);
+        } catch(err) {}
+    });
+
+    es.onerror = () => { es.close(); setTimeout(connectSSE, 3000); };
+}
+
+// ══════════════════════════════════════════════
+// Navigation
+// ══════════════════════════════════════════════
+function switchTab(element, tabName) {
+    const navs = document.querySelectorAll('nav a');
+    navs.forEach(nav => {
+        nav.className = "flex items-center gap-3 px-4 py-3 text-[#adaaaa] hover:text-[#affffb] transition-colors hover:bg-[#20201f] transition-all duration-300 rounded-r-full cursor-pointer";
+        nav.style.borderLeft = "none";
+        const icon = nav.querySelector('.material-symbols-outlined');
+        if(icon) icon.style.fontVariationSettings = "'FILL' 0";
+    });
+    element.className = "flex items-center gap-3 px-4 py-3 text-[#affffb] bg-[#1a1a1a] rounded-r-full font-bold border-l-4 border-[#affffb] active:scale-95 transition-transform cursor-pointer";
+    const icon = element.querySelector('.material-symbols-outlined');
+    if(icon) icon.style.fontVariationSettings = "'FILL' 1";
+
+    // Hide all views
+    document.getElementById('homeView').classList.add('hidden');
+    document.getElementById('historyView').classList.add('hidden');
+    document.getElementById('settingsView').classList.add('hidden');
+    document.getElementById('downloadsView').classList.add('hidden');
+
+    if (tabName === 'Settings') {
+        document.getElementById('settingsView').classList.remove('hidden');
+        loadDependencies();
+    } else if (tabName === 'Downloads') {
+        document.getElementById('downloadsView').classList.remove('hidden');
+        loadDownloads();
+    } else if (tabName === 'History') {
+        document.getElementById('historyView').classList.remove('hidden');
+        loadHistory();
+    } else {
+        document.getElementById('homeView').classList.remove('hidden');
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function goNewDownload() {
+    const navs = document.querySelectorAll('nav a');
+    switchTab(navs[0], 'Home');
+    setTimeout(() => document.getElementById('keywordInput').focus(), 200);
+}
+
+// ══════════════════════════════════════════════
+// Downloads Manager
+// ══════════════════════════════════════════════
+function groupDownloadsByFolder(files) {
+    const groups = {};
+    files.forEach(file => {
+        const folder = file.folder || '.';
+        if (!groups[folder]) groups[folder] = [];
+        groups[folder].push(file);
+    });
+    return Object.entries(groups).sort((a, b) => {
+        if (a[0] === '.') return -1;
+        if (b[0] === '.') return 1;
+        return a[0].localeCompare(b[0]);
+    });
+}
+
+function loadDownloads() {
+    fetch('/api/downloads').then(r => r.json()).then(files => {
+        const grid = document.getElementById('downloadsGrid');
+        const badge = document.getElementById('dlCountBadge');
+        badge.textContent = files.length;
+        badge.classList.toggle('hidden', files.length === 0);
+
+        if (files.length === 0) {
+            grid.innerHTML = '<div class="text-on-surface-variant text-sm text-center py-8 col-span-full">No files in downloads folder</div>';
+            return;
+        }
+        const grouped = groupDownloadsByFolder(files);
+        grid.innerHTML = grouped.map(([folder, items]) => `
+            <div class="col-span-full">
+                <div class="flex items-center justify-between gap-3 mb-3 px-1">
+                    <div class="text-xs font-black uppercase tracking-[0.18em] text-on-surface">${escapeHtml(folder === '.' ? 'Root Folder' : folder)}</div>
+                    <div class="text-[10px] text-on-surface-variant">${items.length} file</div>
+                </div>
+                <div class="space-y-3">
+                    ${items.map(f => `
+                        <div class="bg-surface-container-high rounded-xl p-4 flex items-center justify-between hover:bg-surface-variant transition-colors group">
+                            <div class="flex items-center gap-4 flex-1 min-w-0">
+                                <div class="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0">
+                                    <span class="material-symbols-outlined text-primary">movie</span>
+                                </div>
+                                <div class="min-w-0">
+                                    <div class="text-sm font-bold truncate pr-4" title="${f.name}">${f.name}</div>
+                                    <div class="text-[10px] text-on-surface-variant flex flex-wrap items-center gap-2">${f.size} MB • ${f.date} • ${(f.quality || 'unknown').toUpperCase()} ${renderStatusBadge(f)} ${renderArchivePassBadge(f)} ${renderSelectionScore(f)} ${renderWatermarkBadge(f)}</div>
+                                    <div class="text-[10px] text-on-surface-variant mt-1">Folder: ${escapeHtml(f.folder === '.' ? 'root' : f.folder)}</div>
+                                    ${renderStatusDetail(f)}
+                                    ${renderWatermarkDetail(f)}
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2 flex-shrink-0">
+                                <button onclick="openFolder('${escapeJsString(f.id || '')}', '${f.name.replace(/'/g, "\\'")}')" class="px-3 py-1.5 bg-surface-container-highest text-on-surface rounded-lg text-[10px] font-bold hover:bg-primary hover:text-on-primary transition-colors flex items-center gap-1">
+                                    <span class="material-symbols-outlined text-sm">folder_open</span> Folder
+                                </button>
+                                <button onclick="playFile('${f.name.replace(/'/g, "\\'")}', '${escapeJsString(f.id || '')}')" class="px-3 py-1.5 bg-primary/10 text-primary rounded-lg text-[10px] font-bold hover:bg-primary hover:text-on-primary transition-colors flex items-center gap-1">
+                                    <span class="material-symbols-outlined text-sm">play_arrow</span> Play
+                                </button>
+                                <button onclick="deleteFile('${f.name.replace(/'/g, "\\'")}', '${escapeJsString(f.id || '')}')" class="px-3 py-1.5 bg-error/10 text-error rounded-lg text-[10px] font-bold hover:bg-error/30 transition-colors flex items-center gap-1">
+                                    <span class="material-symbols-outlined text-sm">delete</span>
+                                </button>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+            </div>
+        `).join('');
+    });
+}
+
+function loadHistory() {
+    fetch('/api/history')
+        .then(r => r.json())
+        .then(history => {
+            historyCache = Array.isArray(history) ? history : [];
+            renderRecentArchive(historyCache);
+            renderHistory(historyCache);
+            document.getElementById('statTotal').textContent = historyCache.length;
+        })
+        .catch(() => {
+            renderHistory([]);
+        });
+}
+
+function loadDependencies() {
+    fetch('/api/dependencies')
+        .then(r => r.json())
+        .then(data => renderDependencyStatus(data))
+        .catch(() => {});
+}
+
+function updateDownloadDirectoryUi(path) {
+    currentDownloadDir = path || '';
+    const input = document.getElementById('downloadDirInput');
+    const hint = document.getElementById('downloadDirHint');
+    if (input) input.value = currentDownloadDir;
+    if (hint) hint.textContent = currentDownloadDir
+        ? `Current directory: ${currentDownloadDir}`
+        : 'Current directory: not set';
+}
+
+function browseDownloadDirectory() {
+    fetch('/api/select-download-directory', { method: 'POST' })
+        .then(async r => {
+            const data = await r.json().catch(() => ({}));
+            if (!r.ok) throw new Error(data.error || 'Failed to select folder');
+            return data;
+        })
+        .then(data => {
+            updateDownloadDirectoryUi(data.download_dir || '');
+            showToast('Download directory updated');
+            addLog(`DOWNLOAD DIRECTORY SET: ${data.download_dir}`, 'success');
+            loadDownloads();
+            refreshStats();
+        })
+        .catch(err => {
+            if (!/No folder selected/i.test(err.message)) {
+                addLog(`DIRECTORY ERROR: ${err.message}`, 'error');
+                showToast(err.message);
+            }
+        });
+}
+
+function saveDownloadDirectory() {
+    const input = document.getElementById('downloadDirInput');
+    const path = input ? input.value.trim() : '';
+    if (!path) {
+        showToast('Download directory tidak boleh kosong');
+        return;
+    }
+
+    fetch('/api/set-download-directory', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ download_dir: path })
+    })
+        .then(async r => {
+            const data = await r.json().catch(() => ({}));
+            if (!r.ok) throw new Error(data.error || 'Failed to save download directory');
+            return data;
+        })
+        .then(data => {
+            updateDownloadDirectoryUi(data.download_dir || '');
+            showToast('Download directory saved');
+            addLog(`DOWNLOAD DIRECTORY SAVED: ${data.download_dir}`, 'success');
+            loadDownloads();
+            refreshStats();
+        })
+        .catch(err => {
+            addLog(`DIRECTORY ERROR: ${err.message}`, 'error');
+            showToast(err.message);
+        });
+}
+
+function resetDownloadDirectory() {
+    fetch('/api/reset-download-directory', { method: 'POST' })
+        .then(async r => {
+            const data = await r.json().catch(() => ({}));
+            if (!r.ok) throw new Error(data.error || 'Failed to reset download directory');
+            return data;
+        })
+        .then(data => {
+            updateDownloadDirectoryUi(data.download_dir || '');
+            showToast('Download directory reset to default');
+            addLog(`DOWNLOAD DIRECTORY RESET: ${data.download_dir}`, 'success');
+            loadDownloads();
+            refreshStats();
+        })
+        .catch(err => {
+            addLog(`DIRECTORY ERROR: ${err.message}`, 'error');
+            showToast(err.message);
+        });
+}
+
+function playFile(name, itemId = null) {
+    fetch('/api/open-file', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({filename: name, id: itemId}) });
+}
+
+function deleteFile(name, itemId = null) {
+    if (!confirm(`Delete "${name}" permanently?`)) return;
+    fetch('/api/delete-file', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({filename: name, id: itemId}) })
+        .then(async r => {
+            const data = await r.json().catch(() => ({}));
+            if (!r.ok) throw new Error(data.error || 'Delete failed');
+            return data;
+        })
+        .then(() => {
+            removeCards(name, itemId);
+            loadDownloads();
+            loadHistory();
+            refreshStats();
+            showToast(`Deleted: ${name}`);
+        })
+        .catch(err => {
+            addLog(`ERROR: ${err.message}`, 'error');
+            showToast(`Delete failed: ${name}`);
+        });
+}
+
+// ══════════════════════════════════════════════
+// Notifications
+// ══════════════════════════════════════════════
+function updateNotifBadge() {
+    const badge = document.getElementById('notifBadge');
+    if (notifCount > 0) {
+        badge.textContent = notifCount > 9 ? '9+' : notifCount;
+        badge.classList.remove('hidden');
+    } else {
+        badge.classList.add('hidden');
+    }
+}
+
+function toggleNotifications() {
+    const dd = document.getElementById('notifDropdown');
+    dd.classList.toggle('hidden');
+    if (!dd.classList.contains('hidden')) {
+        fetch('/api/notifications').then(r => r.json()).then(notifs => {
+            const list = document.getElementById('notifList');
+            if (notifs.length === 0) {
+                list.innerHTML = '<div class="p-4 text-center text-on-surface-variant text-xs">No notifications</div>';
+                return;
+            }
+            list.innerHTML = notifs.map(n => `
+                <div class="px-4 py-3 border-b border-outline-variant/5 hover:bg-surface-variant/50 transition-colors">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold">${n.title}</span>
+                        <span class="text-[9px] text-on-surface-variant">${n.time}</span>
+                    </div>
+                    <div class="text-[10px] text-on-surface-variant mt-0.5 truncate">${n.detail}</div>
+                </div>
+            `).join('');
+        });
+    }
+}
+
+function clearNotifications() {
+    fetch('/api/clear-notifications', { method: 'POST' });
+    document.getElementById('notifList').innerHTML = '<div class="p-4 text-center text-on-surface-variant text-xs">No notifications</div>';
+    notifCount = 0;
+    updateNotifBadge();
+}
+
+function toggleAccountMenu() {
+    document.getElementById('accountDropdown').classList.toggle('hidden');
+}
+
+// ══════════════════════════════════════════════
+// Settings Toggles
+// ══════════════════════════════════════════════
+function toggleHeadless() {
+    headlessMode = !headlessMode;
+    const track = document.getElementById('headlessToggle');
+    const knob = document.getElementById('headlessKnob');
+    const badge = document.getElementById('headlessBadge');
+    if (headlessMode) {
+        track.className = 'w-14 h-7 rounded-full toggle-track bg-primary relative cursor-pointer active:scale-95 transition-transform';
+        knob.style.transform = 'translateX(30px)';
+        badge.classList.remove('hidden');
+        showToast('Headless mode enabled');
+    } else {
+        track.className = 'w-14 h-7 rounded-full toggle-track bg-surface-container-highest relative cursor-pointer active:scale-95 transition-transform';
+        knob.style.transform = 'translateX(4px)';
+        badge.classList.add('hidden');
+        showToast('Headless mode disabled — browser will be visible');
+    }
+}
+
+function toggleQuality() {
+    const sel = document.getElementById('qualitySelect');
+    hdQuality = sel.value === 'hd';
+    showToast(hdQuality ? 'Quality: HD/BVC2 (may not play on all players)' : 'Quality: H.264 Universal');
+}
+
+function applyGeminiSettings(settings) {
+    geminiSettings = {
+        model: settings.model || 'gemini-2.5-flash',
+        has_api_key: !!settings.has_api_key,
+        key_source: settings.key_source || '',
+        storage_mode: settings.storage_mode || 'none',
+        key_count: settings.key_count || 0,
+        available_key_count: settings.available_key_count || 0,
+        pool_enabled: !!settings.pool_enabled,
+        last_success_label: settings.last_success_label || '',
+        disabled_key_count: settings.disabled_key_count || 0,
+        disabled_keys: Array.isArray(settings.disabled_keys) ? settings.disabled_keys : []
+    };
+
+    const modelInput = document.getElementById('geminiModel');
+    const apiKeysInput = document.getElementById('geminiApiKeys');
+    const status = document.getElementById('geminiStatus');
+    const imageHint = document.getElementById('imageAssistHint');
+
+    if (modelInput) modelInput.value = geminiSettings.model;
+    if (apiKeysInput) apiKeysInput.value = '';
+
+    const sourceLabel = geminiSettings.storage_mode === 'secure-store'
+        ? 'secure local vault'
+        : geminiSettings.key_source === 'env'
+        ? 'environment variable'
+        : geminiSettings.key_source === 'app'
+            ? 'saved locally'
+            : 'not configured';
+
+    if (status) {
+        const disabledSummary = geminiSettings.disabled_keys.length
+            ? ` • Cooldown ${geminiSettings.disabled_keys.map(item => item.retry_at ? `${item.label} until ${item.retry_at}` : item.label).join(', ')}`
+            : '';
+        status.textContent = geminiSettings.has_api_key
+            ? `API key ready (${sourceLabel}) • Model: ${geminiSettings.model} • Keys ${geminiSettings.available_key_count}/${geminiSettings.key_count}${geminiSettings.last_success_label ? ` • Last success ${geminiSettings.last_success_label}` : ''}${geminiSettings.disabled_key_count ? ` • Disabled ${geminiSettings.disabled_key_count}` : ''}${disabledSummary}`
+            : `API key missing • Model default: ${geminiSettings.model}`;
+    }
+
+    if (imageHint) {
+        imageHint.textContent = geminiSettings.has_api_key
+            ? (geminiSettings.pool_enabled
+                ? 'Upload gambar referensi agar Gemini bantu bikin query TikTok yang lebih akurat. Jika satu key kena limit, app akan pindah ke key berikutnya.'
+                : 'Upload gambar referensi agar Gemini bantu bikin query TikTok yang lebih akurat.')
+            : 'Upload gambar tersedia setelah API key Gemini disimpan di Settings.';
+    }
+}
+
+function saveGeminiSettings() {
+    const apiKeysInput = document.getElementById('geminiApiKeys');
+    const modelInput = document.getElementById('geminiModel');
+    const payload = {
+        model: modelInput ? modelInput.value.trim() : 'gemini-2.5-flash'
+    };
+    const apiKeysText = apiKeysInput ? apiKeysInput.value.trim() : '';
+    if (apiKeysText) payload.api_keys_text = apiKeysText;
+
+    fetch('/api/gemini-settings', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+    })
+        .then(async r => {
+            const data = await r.json().catch(() => ({}));
+            if (!r.ok) throw new Error(data.error || 'Failed to save Gemini settings');
+            return data;
+        })
+        .then(data => {
+            applyGeminiSettings(data.gemini_settings || data.openrouter_settings || {});
+            const summary = data.gemini_settings || data.openrouter_settings || {};
+            addLog(`GEMINI READY: ${summary.model || 'gemini-2.5-flash'} | Keys ${summary.available_key_count || summary.key_count || 0}/${summary.key_count || 0}`, 'success');
+            showToast('Gemini settings saved');
+        })
+        .catch(err => {
+            addLog(`GEMINI ERROR: ${err.message}`, 'error');
+            showToast(err.message);
+        });
+}
+
+function clearGeminiApiKey() {
+    const modelInput = document.getElementById('geminiModel');
+    const apiKeysInput = document.getElementById('geminiApiKeys');
+    if (apiKeysInput) apiKeysInput.value = '';
+    fetch('/api/gemini-settings', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+            api_keys_text: '',
+            model: modelInput ? modelInput.value.trim() : 'gemini-2.5-flash'
+        })
+    })
+        .then(async r => {
+            const data = await r.json().catch(() => ({}));
+            if (!r.ok) throw new Error(data.error || 'Failed to clear Gemini API key');
+            return data;
+        })
+        .then(data => {
+            applyGeminiSettings(data.gemini_settings || data.openrouter_settings || {});
+            addLog('GEMINI API KEY CLEARED', 'success');
+            showToast('Gemini API key cleared');
+        })
+        .catch(err => {
+            addLog(`GEMINI ERROR: ${err.message}`, 'error');
+            showToast(err.message);
+        });
+}
+
+function applyWorkflowSettings(settings) {
+    allowWatermarkedFallback = !!settings.allow_watermarked_fallback;
+    strictCleanMode = !!settings.strict_clean_mode;
+    createSessionSubfolder = !!settings.create_session_subfolder;
+    const track = document.getElementById('fallbackToggle');
+    const knob = document.getElementById('fallbackKnob');
+    const hint = document.getElementById('workflowHint');
+    const strictTrack = document.getElementById('strictCleanToggle');
+    const strictKnob = document.getElementById('strictCleanKnob');
+    const strictHint = document.getElementById('strictCleanHint');
+    const sessionFolderCheckbox = document.getElementById('sessionFolderCheckbox');
+    if (!track || !knob || !hint || !strictTrack || !strictKnob || !strictHint) return;
+    if (sessionFolderCheckbox) sessionFolderCheckbox.checked = createSessionSubfolder;
+
+    if (strictCleanMode) {
+        strictTrack.className = 'w-14 h-7 rounded-full toggle-track bg-primary relative cursor-pointer active:scale-95 transition-transform';
+        strictKnob.style.transform = 'translateX(30px)';
+        strictHint.textContent = 'Strict clean mode: enabled';
+        track.className = 'w-14 h-7 rounded-full toggle-track bg-surface-container-highest/70 relative cursor-not-allowed opacity-60 transition-transform';
+        knob.style.transform = 'translateX(4px)';
+        hint.textContent = 'Fallback workflow: locked off by Strict Clean Mode';
+    } else if (allowWatermarkedFallback) {
+        strictTrack.className = 'w-14 h-7 rounded-full toggle-track bg-surface-container-highest relative cursor-pointer active:scale-95 transition-transform';
+        strictKnob.style.transform = 'translateX(4px)';
+        strictHint.textContent = 'Strict clean mode: disabled';
+        track.className = 'w-14 h-7 rounded-full toggle-track bg-primary relative cursor-pointer active:scale-95 transition-transform';
+        knob.style.transform = 'translateX(30px)';
+        hint.textContent = 'Fallback workflow: enabled';
+    } else {
+        strictTrack.className = 'w-14 h-7 rounded-full toggle-track bg-surface-container-highest relative cursor-pointer active:scale-95 transition-transform';
+        strictKnob.style.transform = 'translateX(4px)';
+        strictHint.textContent = 'Strict clean mode: disabled';
+        track.className = 'w-14 h-7 rounded-full toggle-track bg-surface-container-highest relative cursor-pointer active:scale-95 transition-transform';
+        knob.style.transform = 'translateX(4px)';
+        hint.textContent = 'Fallback workflow: disabled';
+    }
+}
+
+function toggleFallbackWorkflow() {
+    if (strictCleanMode) {
+        showToast('Strict Clean Mode sedang aktif');
+        return;
+    }
+    const nextValue = !allowWatermarkedFallback;
+    fetch('/api/workflow-settings', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+            allow_watermarked_fallback: nextValue,
+            strict_clean_mode: strictCleanMode,
+            create_session_subfolder: createSessionSubfolder
+        })
+    })
+        .then(async r => {
+            const data = await r.json().catch(() => ({}));
+            if (!r.ok) throw new Error(data.error || 'Failed to save workflow settings');
+            return data;
+        })
+        .then(data => {
+            applyWorkflowSettings(data.workflow_settings || {});
+            showToast(nextValue ? 'Smart Recovery enabled' : 'Smart Recovery disabled');
+        })
+        .catch(err => {
+            showToast(err.message);
+        });
+}
+
+function toggleStrictCleanMode() {
+    const nextValue = !strictCleanMode;
+    fetch('/api/workflow-settings', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+            allow_watermarked_fallback: allowWatermarkedFallback,
+            strict_clean_mode: nextValue,
+            create_session_subfolder: createSessionSubfolder
+        })
+    })
+        .then(async r => {
+            const data = await r.json().catch(() => ({}));
+            if (!r.ok) throw new Error(data.error || 'Failed to save strict clean mode');
+            return data;
+        })
+        .then(data => {
+            applyWorkflowSettings(data.workflow_settings || {});
+            showToast(nextValue ? 'Strict Clean Mode aktif' : 'Strict Clean Mode nonaktif');
+        })
+        .catch(err => {
+            showToast(err.message);
+        });
+}
+
+function toggleSessionFolderSetting() {
+    const checkbox = document.getElementById('sessionFolderCheckbox');
+    const nextValue = !!(checkbox && checkbox.checked);
+    fetch('/api/workflow-settings', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+            allow_watermarked_fallback: allowWatermarkedFallback,
+            strict_clean_mode: strictCleanMode,
+            create_session_subfolder: nextValue
+        })
+    })
+        .then(async r => {
+            const data = await r.json().catch(() => ({}));
+            if (!r.ok) throw new Error(data.error || 'Failed to save session folder setting');
+            return data;
+        })
+        .then(data => {
+            applyWorkflowSettings(data.workflow_settings || {});
+            showToast(nextValue ? 'Folder per sesi aktif' : 'Folder per sesi nonaktif');
+        })
+        .catch(err => {
+            if (checkbox) checkbox.checked = createSessionSubfolder;
+            showToast(err.message);
+        });
+}
+
+function installDependencies() {
+    fetch('/api/install-dependencies', { method: 'POST' })
+        .then(async r => {
+            const data = await r.json().catch(() => ({}));
+            if (!r.ok) throw new Error(data.error || 'Failed to start dependency installation');
+            return data;
+        })
+        .then(() => {
+            addLog('DEPENDENCY INSTALL STARTED: installing packages from requirements.txt', 'success');
+            showToast('Dependency installation started');
+            loadDependencies();
+        })
+        .catch(err => {
+            addLog(`DEPENDENCY ERROR: ${err.message}`, 'error');
+            showToast(err.message);
+            loadDependencies();
+        });
+}
+
+// ══════════════════════════════════════════════
+// Toast Notifications
+// ══════════════════════════════════════════════
+function showToast(msg) {
+    const container = document.getElementById('toastContainer');
+    const toast = document.createElement('div');
+    toast.className = 'pointer-events-auto bg-surface-container-high border border-outline-variant/20 px-4 py-3 rounded-xl shadow-2xl text-xs font-bold flex items-center gap-2 animate-slideIn';
+    toast.innerHTML = `<span class="w-2 h-2 rounded-full bg-primary"></span> ${msg}`;
+    container.appendChild(toast);
+    setTimeout(() => { toast.style.opacity = '0'; toast.style.transform = 'translateX(100px)'; toast.style.transition = 'all 0.3s'; setTimeout(() => toast.remove(), 300); }, 3000);
+}
+
+// ══════════════════════════════════════════════
+// Core Functions
+// ══════════════════════════════════════════════
+function getCurrentTime() { return new Date().toLocaleTimeString(); }
+
+function summarizeReasonLabel(reason) {
+    const text = String(reason || '').trim();
+    if (!text) return 'Unknown';
+    return text.length > 88 ? `${text.slice(0, 88)}...` : text;
+}
+
+function renderBatchStats(data) {
+    batchStats = data || {
+        total_candidates: 0,
+        metadata_ok: 0,
+        metadata_failed: 0,
+        clean_ready: 0,
+        fallback_ready: 0,
+        rejected: 0,
+        top_score: null,
+        fallback_queue: 0,
+        clean_scanned: 0,
+        fallback_attempts: 0,
+        skipped: 0,
+        archived: 0,
+        target: 0,
+        rejected_reasons: [],
+        recent_rejects: [],
+        visual_rerank_applied: false,
+        visual_rerank_candidates: 0
+    };
+
+    const mapping = {
+        batchCandidateCount: batchStats.total_candidates || 0,
+        batchCleanReady: batchStats.clean_ready || 0,
+        batchFallbackQueue: batchStats.fallback_queue || 0,
+        batchTopScore: batchStats.top_score ?? '-',
+        batchMetadataOk: batchStats.metadata_ok || 0,
+        batchRejected: batchStats.rejected || 0,
+        batchCleanScanned: batchStats.clean_scanned || 0,
+        batchFallbackAttempts: batchStats.fallback_attempts || 0,
+    };
+
+    Object.entries(mapping).forEach(([id, value]) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = value;
+    });
+
+    const targetEl = document.getElementById('batchTargetLabel');
+    if (targetEl) targetEl.textContent = `Target ${batchStats.target || 0}`;
+
+    const progressEl = document.getElementById('batchArchiveProgress');
+    if (progressEl) progressEl.textContent = `Archived ${batchStats.archived || 0} / ${batchStats.target || 0}`;
+    const rerankEl = document.getElementById('batchRerankStatus');
+    if (rerankEl) {
+        rerankEl.textContent = batchStats.visual_rerank_applied
+            ? `Visual rerank on ${batchStats.visual_rerank_candidates || 0} kandidat`
+            : 'Visual rerank idle';
+    }
+
+    const reasonList = document.getElementById('batchReasonList');
+    const auditList = document.getElementById('batchRejectAudit');
+    if (!reasonList || !auditList) return;
+
+    const reasons = Array.isArray(batchStats.rejected_reasons) ? batchStats.rejected_reasons : [];
+    if (reasons.length === 0) {
+        reasonList.innerHTML = '<div class="text-[11px] text-on-surface-variant">No rejection data yet.</div>';
+    } else {
+        reasonList.innerHTML = reasons.map(item => `
+            <div class="flex items-start justify-between gap-3 text-[11px]">
+                <div class="text-on-surface-variant">${escapeHtml(summarizeReasonLabel(item.reason))}</div>
+                <div class="flex-shrink-0 px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface font-bold">${escapeHtml(item.count)}</div>
+            </div>
+        `).join('');
+    }
+
+    const recentRejects = Array.isArray(batchStats.recent_rejects) ? batchStats.recent_rejects : [];
+    if (recentRejects.length === 0) {
+        auditList.innerHTML = '<div class="text-[11px] text-on-surface-variant">No reject audit yet.</div>';
+        return;
+    }
+    auditList.innerHTML = recentRejects.map(item => `
+        <div class="rounded-lg bg-surface-container-high p-3">
+            <div class="flex items-center justify-between gap-3">
+                <div class="text-[10px] uppercase tracking-[0.18em] text-error">${escapeHtml(item.stage || 'reject')}</div>
+                <div class="text-[10px] text-on-surface-variant">${item.score != null ? `Score ${escapeHtml(item.score)}` : ''}</div>
+            </div>
+            <div class="text-[11px] text-on-surface mt-1">${escapeHtml(summarizeReasonLabel(item.reason))}</div>
+            <div class="text-[10px] text-on-surface-variant mt-1">${escapeHtml(item.author || item.url || '-')}</div>
+        </div>
+    `).join('');
+}
+
+function openFolder(itemId = null, filename = '') {
+    fetch('/api/open-folder', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id: itemId, filename })
+    });
+}
+
+function cancelBatch() {
+    fetch('/api/cancel', { method: 'POST' })
+        .then(async r => {
+            const data = await r.json().catch(() => ({}));
+            if (!r.ok) throw new Error(data.error || 'Cancel failed');
+            return data;
+        })
+        .then(() => {
+            addLog('CANCEL REQUESTED: batch akan berhenti setelah step aktif selesai.', 'error');
+            showToast('Cancel requested');
+        })
+        .catch(err => {
+            showToast(err.message);
+        });
+}
+
+function clearHistory() {
+    if(confirm("Clear all metadata and local history caches?")) {
+        fetch('/api/clear-history', { method: 'POST' })
+            .then(() => {
+                historyCache = [];
+                renderRecentArchive([]);
+                renderHistory([]);
+                refreshStats();
+            });
+    }
+}
+
+function handleImageSelected(event) {
+    const file = event && event.target && event.target.files ? event.target.files[0] : null;
+    if (!file) {
+        clearSelectedImage();
+        return;
+    }
+
+    if (!String(file.type || '').startsWith('image/')) {
+        showToast('File harus berupa gambar');
+        clearSelectedImage();
+        return;
+    }
+
+    if (selectedImagePreviewUrl) {
+        URL.revokeObjectURL(selectedImagePreviewUrl);
+    }
+
+    selectedImageFile = file;
+    selectedImagePreviewUrl = URL.createObjectURL(file);
+
+    const previewWrap = document.getElementById('imagePreviewWrap');
+    const preview = document.getElementById('imagePreview');
+    const imageName = document.getElementById('imageName');
+    const imageMeta = document.getElementById('imageMeta');
+
+    if (previewWrap) {
+        previewWrap.classList.remove('hidden');
+        previewWrap.classList.add('flex');
+    }
+    if (preview) preview.src = selectedImagePreviewUrl;
+    if (imageName) imageName.textContent = file.name;
+    if (imageMeta) imageMeta.textContent = `${Math.max(1, Math.round(file.size / 1024))} KB • ${file.type || 'image/*'}`;
+}
+
+function clearSelectedImage() {
+    selectedImageFile = null;
+    const input = document.getElementById('imageInput');
+    const previewWrap = document.getElementById('imagePreviewWrap');
+    const preview = document.getElementById('imagePreview');
+    const imageName = document.getElementById('imageName');
+    const imageMeta = document.getElementById('imageMeta');
+
+    if (input) input.value = '';
+    if (previewWrap) {
+        previewWrap.classList.add('hidden');
+        previewWrap.classList.remove('flex');
+    }
+    if (preview) preview.src = '';
+    if (imageName) imageName.textContent = '';
+    if (imageMeta) imageMeta.textContent = '';
+    if (selectedImagePreviewUrl) {
+        URL.revokeObjectURL(selectedImagePreviewUrl);
+        selectedImagePreviewUrl = '';
+    }
+}
+
+function startDownload() {
+    const keyword = document.getElementById('keywordInput').value.trim();
+    const count = document.getElementById('countInput').value.trim() || "5";
+    if(!keyword && !selectedImageFile) {
+        addLog("ERROR: Input keyword atau gambar referensi diperlukan.", "error");
+        return;
+    }
+    if (selectedImageFile && !geminiSettings.has_api_key) {
+        addLog("ERROR: Simpan API key Gemini dulu sebelum pakai image assist.", "error");
+        showToast('Gemini API key belum diset');
+        return;
+    }
+
+    setProcessingUi(true);
+    document.getElementById('consoleLog').innerHTML = '';
+
+    const formData = new FormData();
+    formData.append('keyword', keyword);
+    formData.append('count', parseInt(count));
+    formData.append('headless_mode', headlessMode ? 'true' : 'false');
+    formData.append('quality', hdQuality ? 'hd' : 'h264');
+    formData.append('allow_watermarked_fallback', allowWatermarkedFallback ? 'true' : 'false');
+    formData.append('strict_clean_mode', strictCleanMode ? 'true' : 'false');
+    if (selectedImageFile) {
+        formData.append('image', selectedImageFile);
+    }
+
+    fetch('/api/start', {
+        method: 'POST',
+        body: formData
+    })
+    .then(async r => {
+        const data = await r.json().catch(() => ({}));
+        if (!r.ok) throw new Error(data.error || 'Unable to start download');
+        const label = keyword || (selectedImageFile ? `[image] ${selectedImageFile.name}` : '');
+        const fallbackLabel = strictCleanMode ? 'LOCKED OFF' : (allowWatermarkedFallback ? 'ON' : 'OFF');
+        addLog(`SESSION STARTED: ${label} | ${hdQuality ? 'HD' : 'H.264'} | ${headlessMode ? 'Headless' : 'Visible browser'} | Fallback ${fallbackLabel} | Strict ${strictCleanMode ? 'ON' : 'OFF'} | Vision ${selectedImageFile ? 'ON' : 'OFF'}`, 'success');
+        showToast('Download session started');
+        return data;
+    })
+    .catch(err => {
+        addLog(`ERROR: ${err.message}`, 'error');
+        showToast(err.message);
+        resetBtn();
+    });
+}
+
+function resetBtn() {
+    document.getElementById('dlBtn').innerHTML = 'Mulai Pencarian & Download <span class="material-symbols-outlined text-sm">bolt</span>';
+    document.getElementById('dlBtn').style.opacity = "1";
+    document.getElementById('dlBtn').disabled = false;
+    const cancelBtn = document.getElementById('cancelBtn');
+    if (cancelBtn) cancelBtn.classList.add('hidden');
+}
+
+function setProcessingUi(isBusy) {
+    const btn = document.getElementById('dlBtn');
+    const cancelBtn = document.getElementById('cancelBtn');
+    if (!btn) return;
+    if (isBusy) {
+        btn.innerText = "Processing...";
+        btn.style.opacity = "0.5";
+        btn.disabled = true;
+        if (cancelBtn) cancelBtn.classList.remove('hidden');
+    } else {
+        resetBtn();
+    }
+}
+
+function addLog(message, type="normal") {
+    const container = document.getElementById('consoleLog');
+    const div = document.createElement('div');
+    div.className = "flex gap-4 " + (type === "success" ? "text-primary" : type === "error" ? "text-error" : "text-on-surface-variant");
+    div.innerHTML = `<span class="opacity-30">${getCurrentTime()}</span><span>${message}</span>`;
+    container.appendChild(div);
+    container.scrollTop = container.scrollHeight;
+}
+
+function addProgress(filename) {
+    const container = document.getElementById('consoleLog');
+    const div = document.createElement('div');
+    div.className = "pt-4 progress-node";
+    div.innerHTML = `
+        <div class="flex justify-between items-end mb-2">
+            <span class="text-primary font-bold">Downloading: ${filename}</span>
+            <span class="text-primary text-[10px] animate-pulse">EXTRACTING...</span>
+        </div>
+        <div class="h-1 w-full bg-surface-container-highest rounded-full overflow-hidden">
+            <div class="h-full bg-gradient-to-r from-secondary to-primary w-full animate-pulse"></div>
+        </div>
+    `;
+    container.appendChild(div);
+    container.scrollTop = container.scrollHeight;
+}
+
+function renderDependencyStatus(data) {
+    dependencyStatus = data;
+    const summary = document.getElementById('dependencySummary');
+    const details = document.getElementById('dependencyDetails');
+    const btn = document.getElementById('dependencyInstallBtn');
+    const runtime = document.getElementById('dependencyRuntime');
+
+    if (!summary || !details || !btn || !runtime) return;
+
+    if (!data) {
+        summary.textContent = 'Dependency status unavailable';
+        details.innerHTML = '<div class="text-[11px] text-on-surface-variant">Unable to read dependency status.</div>';
+        btn.disabled = false;
+        btn.textContent = 'INSTALL DEPENDENCIES';
+        btn.style.opacity = '1';
+        runtime.textContent = '';
+        return;
+    }
+
+    summary.textContent = data.summary || 'Dependency status ready';
+    runtime.textContent = data.runtime_mode === 'bundled'
+        ? 'Bundled mode: dependency sudah dibawa di dalam app'
+        : 'Python source mode: install dependency via pip dari Settings';
+
+    const missing = Array.isArray(data.missing) ? data.missing : [];
+    const installed = Array.isArray(data.installed) ? data.installed : [];
+
+    if (missing.length > 0) {
+        details.innerHTML = `
+            <div class="text-[11px] text-error font-bold mb-2">Missing: ${missing.map(x => x.package).join(', ')}</div>
+            <div class="text-[11px] text-on-surface-variant">Installed: ${installed.length} package</div>
+        `;
+    } else {
+        details.innerHTML = '<div class="text-[11px] text-primary font-bold">All listed dependencies are available.</div>';
+    }
+
+    if (!data.install_supported) {
+        btn.disabled = true;
+        btn.textContent = 'BUNDLED APP READY';
+        btn.style.opacity = '0.5';
+    } else if (data.is_installing) {
+        btn.disabled = true;
+        btn.textContent = 'INSTALLING...';
+        btn.style.opacity = '0.5';
+    } else {
+        btn.disabled = false;
+        btn.textContent = 'INSTALL DEPENDENCIES';
+        btn.style.opacity = '1';
+    }
+}
+
+function escapeJsString(value) {
+    return String(value || '')
+        .replace(/\\/g, '\\\\')
+        .replace(/'/g, "\\'");
+}
+
+function escapeHtml(value) {
+    return String(value || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+}
+
+function getWatermarkMeta(status) {
+    const key = String(status || 'unknown').toLowerCase();
+    if (key === 'clean') {
+        return {
+            label: 'WM Clean',
+            className: 'bg-primary/10 text-primary border border-primary/20',
+            detailClass: 'text-primary/80'
+        };
+    }
+    if (key === 'suspected') {
+        return {
+            label: 'WM Suspected',
+            className: 'bg-error/10 text-error border border-error/20',
+            detailClass: 'text-error/80'
+        };
+    }
+    return {
+        label: 'WM Unknown',
+        className: 'bg-surface-container-highest text-on-surface-variant border border-outline-variant/20',
+        detailClass: 'text-on-surface-variant'
+    };
+}
+
+function getStatusMeta(status) {
+    const key = String(status || 'available').toLowerCase();
+    if (key === 'quarantined') {
+        return {
+            label: 'Quarantined',
+            className: 'bg-error/10 text-error border border-error/20',
+            detailClass: 'text-error/80'
+        };
+    }
+    if (key === 'fallback-archived') {
+        return {
+            label: 'Fallback Archived',
+            className: 'bg-tertiary/15 text-tertiary border border-tertiary/20',
+            detailClass: 'text-tertiary/80'
+        };
+    }
+    if (key === 'archived') {
+        return {
+            label: 'Archived',
+            className: 'bg-secondary/10 text-secondary border border-secondary/20',
+            detailClass: 'text-secondary/80'
+        };
+    }
+    return {
+        label: 'Available',
+        className: 'bg-surface-container-highest text-on-surface-variant border border-outline-variant/20',
+        detailClass: 'text-on-surface-variant'
+    };
+}
+
+function getArchivePassMeta(passName) {
+    const key = String(passName || 'clean').toLowerCase();
+    if (key === 'duplicate') {
+        return {
+            label: 'Duplicate Guard',
+            className: 'bg-error/10 text-error border border-error/20'
+        };
+    }
+    if (key === 'clean-pass') {
+        return {
+            label: 'Clean Reject',
+            className: 'bg-error/10 text-error border border-error/20'
+        };
+    }
+    if (key === 'fallback') {
+        return {
+            label: 'Fallback Pass',
+            className: 'bg-tertiary/15 text-tertiary border border-tertiary/20'
+        };
+    }
+    return {
+        label: 'Clean Pass',
+        className: 'bg-secondary/10 text-secondary border border-secondary/20'
+    };
+}
+
+function renderWatermarkBadge(item) {
+    const meta = getWatermarkMeta(item.watermark_status);
+    const detail = escapeHtml(item.watermark_detail || '');
+    const confidence = Math.max(0, Math.min(100, Math.round((Number(item.watermark_confidence || 0) || 0) * 100)));
+    const label = confidence > 0 ? `${meta.label} ${confidence}%` : meta.label;
+    return `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold ${meta.className}" title="${detail}">${label}</span>`;
+}
+
+function renderWatermarkDetail(item) {
+    const detail = String(item.watermark_detail || '').trim();
+    if (!detail) return '';
+    const meta = getWatermarkMeta(item.watermark_status);
+    return `<div class="text-[10px] mt-1 ${meta.detailClass}" title="${escapeHtml(detail)}">${escapeHtml(detail)}</div>`;
+}
+
+function renderStatusBadge(item) {
+    const meta = getStatusMeta(item.status);
+    return `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold ${meta.className}">${meta.label}</span>`;
+}
+
+function renderStatusDetail(item) {
+    const detail = String(item.status_detail || item.duplicate_detail || '').trim();
+    if (!detail) return '';
+    const meta = getStatusMeta(item.status);
+    return `<div class="text-[10px] mt-1 ${meta.detailClass}" title="${escapeHtml(detail)}">${escapeHtml(detail)}</div>`;
+}
+
+function renderArchivePassBadge(item) {
+    const meta = getArchivePassMeta(item.archive_pass);
+    return `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold ${meta.className}">${meta.label}</span>`;
+}
+
+function renderSelectionScore(item) {
+    const raw = item.selection_score;
+    if (raw === null || raw === undefined || raw === '') return '';
+    return `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-surface-container-highest text-on-surface border border-outline-variant/20">Score ${escapeHtml(raw)}</span>`;
+}
+
+function formatHistoryTime(timestamp) {
+    if (!timestamp) return 'Unknown time';
+    const date = new Date(timestamp * 1000);
+    if (Number.isNaN(date.getTime())) return 'Unknown time';
+    return date.toLocaleString();
+}
+
+function removeCards(filename, itemId = null) {
+    document.querySelectorAll('[data-filename]').forEach(el => {
+        const sameFile = el.getAttribute('data-filename') === filename;
+        const sameId = itemId && el.getAttribute('data-history-id') === itemId;
+        if (sameFile || sameId) {
+            el.remove();
+        }
+    });
+}
+
+function renderRecentArchive(items) {
+    const container = document.getElementById('videoContainer');
+    if (!items || items.length === 0) {
+        container.innerHTML = '<div class="text-on-surface-variant text-sm text-center py-8">Belum ada video di history.</div>';
+        return;
+    }
+
+    container.innerHTML = items.slice(0, 20).map(item => {
+        const filename = item.filename || item.title || '';
+        const displayTitle = item.display_title || filename;
+        const safeName = escapeJsString(filename);
+        const safeId = escapeJsString(item.id || '');
+        const poster = item.thumbnail || item.cover || 'https://placehold.co/96x144/1a1a1a/affffb?text=MP4';
+        return `
+        <div class="group cursor-pointer bg-surface-container-high rounded-xl hover:bg-surface-variant transition-all transform opacity-0 translate-y-4" data-filename="${filename}" data-history-id="${item.id || ''}" style="animation: fadeUp 0.5s forwards;">
+        <div class="flex gap-6 p-4">
+            <div class="relative w-24 h-36 flex-shrink-0 rounded-md overflow-hidden bg-surface-container-lowest" onclick="playFile('${safeName}', '${safeId}')">
+                <img src="${poster}" class="w-full h-full object-cover opacity-80 group-hover:scale-110 transition-transform duration-500" onerror="this.src='https://placehold.co/96x144/1a1a1a/affffb?text=MP4'"/>
+                <div class="absolute inset-0 flex items-center justify-center bg-black/40 group-hover:bg-black/20 transition-colors">
+                    <span class="material-symbols-outlined text-primary text-4xl opacity-0 group-hover:opacity-100 transition-opacity">play_circle</span>
+                </div>
+            </div>
+            <div class="flex flex-col justify-between py-1 flex-1">
+                <div>
+                    <h3 class="font-bold text-sm text-on-surface leading-snug line-clamp-2 pr-2" title="${escapeHtml(displayTitle)}">${escapeHtml(displayTitle)}</h3>
+                    <div class="flex items-center gap-2 mt-2 text-on-surface-variant flex-wrap">
+                        <span class="material-symbols-outlined text-sm">person</span>
+                        <span class="text-[10px]">${(item.quality || 'h264').toUpperCase()}</span>
+                        ${renderStatusBadge(item)}
+                        ${renderArchivePassBadge(item)}
+                        ${renderSelectionScore(item)}
+                        ${renderWatermarkBadge(item)}
+                    </div>
+                    ${renderStatusDetail(item)}
+                    ${renderWatermarkDetail(item)}
+                </div>
+                <div class="space-y-2">
+                    <div class="flex items-center gap-3 text-on-surface-variant text-[10px]">
+                        <div class="flex items-center gap-1"><span class="material-symbols-outlined text-[12px]">database</span><span>${item.size || 0} MB</span></div>
+                        <div class="flex items-center gap-1"><span class="material-symbols-outlined text-[12px]">schedule</span><span>${formatHistoryTime(item.timestamp)}</span></div>
+                    </div>
+                    <div class="flex gap-2 pr-2">
+                        <button class="flex-1 py-1.5 bg-surface-container-highest rounded-lg text-[10px] font-bold text-on-surface hover:bg-primary hover:text-on-primary transition-colors" onclick="openFolder('${safeId}', '${safeName}')">OPEN FOLDER</button>
+                        <button class="px-3 py-1.5 bg-surface-container-highest rounded-lg text-on-surface hover:bg-error/20 hover:text-error transition-colors" onclick="deleteFile('${safeName}', '${safeId}')">
+                            <span class="material-symbols-outlined text-sm">delete</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        </div>
+    `;
+    }).join('');
+}
+
+function renderHistory(items) {
+    const grid = document.getElementById('historyGrid');
+    if (!items || items.length === 0) {
+        grid.innerHTML = '<div class="text-on-surface-variant text-sm text-center py-8 col-span-full">No history available</div>';
+        return;
+    }
+
+    grid.innerHTML = items.map(item => {
+        const filename = item.filename || item.title || '';
+        const displayTitle = item.display_title || filename;
+        const safeName = escapeJsString(filename);
+        const safeId = escapeJsString(item.id || '');
+        const poster = item.thumbnail || item.cover || 'https://placehold.co/360x560/1a1a1a/affffb?text=MP4';
+        return `
+            <div class="bg-surface-container-high rounded-xl p-4 flex flex-col gap-4" data-filename="${filename}" data-history-id="${item.id || ''}">
+                <div class="aspect-[9/14] rounded-xl overflow-hidden bg-surface-container-lowest">
+                    <img src="${poster}" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/360x560/1a1a1a/affffb?text=MP4'"/>
+                </div>
+                <div class="space-y-2">
+                    <div class="text-sm font-bold leading-snug break-all">${escapeHtml(displayTitle)}</div>
+                    <div class="text-[11px] text-on-surface-variant">${item.size || 0} MB</div>
+                    <div class="text-[11px] text-on-surface-variant">${formatHistoryTime(item.created_at || item.timestamp)}</div>
+                    <div class="text-[11px] text-on-surface-variant flex flex-wrap items-center gap-2">
+                        <span>${(item.quality || 'h264').toUpperCase()}</span>
+                        ${renderStatusBadge(item)}
+                        ${renderArchivePassBadge(item)}
+                        ${renderSelectionScore(item)}
+                        ${renderWatermarkBadge(item)}
+                    </div>
+                    ${renderStatusDetail(item)}
+                    ${renderWatermarkDetail(item)}
+                </div>
+                <div class="flex items-center gap-2">
+                    <button onclick="openFolder('${safeId}', '${safeName}')" class="flex-1 px-3 py-2 bg-surface-container-highest text-on-surface rounded-lg text-[11px] font-bold hover:bg-primary hover:text-on-primary transition-colors">
+                        Folder
+                    </button>
+                    <button onclick="playFile('${safeName}', '${safeId}')" class="flex-1 px-3 py-2 bg-primary/10 text-primary rounded-lg text-[11px] font-bold hover:bg-primary hover:text-on-primary transition-colors">
+                        Play
+                    </button>
+                    <button onclick="deleteFile('${safeName}', '${safeId}')" class="flex-1 px-3 py-2 bg-error/10 text-error rounded-lg text-[11px] font-bold hover:bg-error/30 transition-colors">
+                        Delete
+                    </button>
+                </div>
+            </div>
+        `;
+    }).join('');
+}
+
+function refreshStats() {
+    fetch('/api/init')
+        .then(r => r.json())
+        .then(data => {
+            updateStorage(data.storage);
+            document.getElementById('statTotal').textContent = data.total_archived || 0;
+            document.getElementById('statSize').textContent = (data.dl_size_mb || 0) + ' MB';
+        })
+        .catch(() => {});
+}
+
+function updateStorage(text) {
+    document.getElementById('storageLabel').innerText = text;
+}
+</script>
+<style>
+@keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+@keyframes slideIn { from { opacity: 0; transform: translateX(100px); } to { opacity: 1; transform: translateX(0); } }
+.animate-slideIn { animation: slideIn 0.3s forwards; }
+</style>
+</body>
+</html>

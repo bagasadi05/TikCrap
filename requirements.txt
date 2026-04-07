@@ -1,0 +1,12 @@
+beautifulsoup4
+flask
+httpx
+opencv-python-headless
+pillow
+pywebview
+rapidocr-onnxruntime
+requests
+rich
+selenium
+undetected-chromedriver
+webdriver-manager
